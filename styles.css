@@ -1,0 +1,214 @@
+:root {
+  --bg: #ECEEEA;
+  --card: #F7F8F5;
+  --ink: #171B22;
+  --ink-soft: #3B424C;
+  --meta: #5B6570;
+  --rule: #C7CBC3;
+  --rule-strong: #A9AEA4;
+  --signal: #C1432E;
+  --teal: #2F5D62;
+  --font-display: "Fraunces", serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 2.75rem 1.5rem 2.25rem;
+}
+
+.masthead-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.masthead-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #B7BEC0;
+  margin-bottom: 1.1rem;
+}
+
+.dateline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px rgba(193, 67, 46, 0.22);
+  flex: none;
+}
+
+.masthead-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+}
+
+.masthead-sub {
+  font-size: 0.98rem;
+  color: #C7CCC9;
+  margin: 0;
+  max-width: 46ch;
+}
+
+/* ---------- Dispatch list ---------- */
+
+.dispatch-list {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dispatch {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 1.5rem 1.6rem 1.7rem;
+  position: relative;
+}
+
+.dispatch::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rule-strong) 0 6px,
+    transparent 6px 12px
+  );
+  opacity: 0.6;
+}
+
+.dispatch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--meta);
+  margin-bottom: 0.75rem;
+}
+
+.dispatch-meta .edition { color: var(--signal); font-weight: 500; }
+
+.dispatch h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.28;
+  margin: 0 0 0.55rem;
+  letter-spacing: -0.005em;
+}
+
+.dispatch-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--teal);
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+}
+
+.dispatch-lede {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  margin: 0 0 0.9rem;
+}
+
+.dispatch-body {
+  display: none;
+  border-top: 1px dashed var(--rule-strong);
+  padding-top: 0.9rem;
+  margin-top: 0.2rem;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.dispatch-body.open { display: block; }
+
+.dispatch-body p { margin: 0 0 0.85rem; }
+.dispatch-body p:last-child { margin-bottom: 0; }
+
+.dispatch-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--signal);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.dispatch-toggle:hover { text-decoration: underline; }
+.dispatch-toggle:focus-visible,
+a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+.empty-state {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--meta);
+  text-align: center;
+  padding: 3rem 1rem;
+  border: 1px dashed var(--rule-strong);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--meta);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dispatch { transition: border-color 0.15s ease; }
+  .dispatch:hover { border-color: var(--rule-strong); }
+}
+
+@media (max-width: 480px) {
+  .masthead { padding: 2.25rem 1.25rem 1.9rem; }
+  .dispatch { padding: 1.25rem 1.15rem 1.4rem; }
+}

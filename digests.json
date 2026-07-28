@@ -1,0 +1,14 @@
+[
+  {
+    "edition": 1,
+    "date": "2026-07-27",
+    "filedAt": "07:15 IST",
+    "title": "Sample edition — replace with your first real digest",
+    "tags": ["Sample"],
+    "summary": "This is placeholder content so you can see how a dispatch looks. Delete this entry once you publish your first real digest.",
+    "body": [
+      "Each dispatch has a headline, a one-line summary (the lede), and a full body that expands when the reader clicks \"Read full dispatch.\"",
+      "Add new editions by appending to this file, or use the add_digest.py helper script included in this project."
+    ]
+  }
+]
