@@ -1,14 +1,18 @@
 [
   {
     "edition": 1,
-    "date": "2026-07-27",
-    "filedAt": "07:15 IST",
-    "title": "Sample edition — replace with your first real digest",
-    "tags": ["Sample"],
-    "summary": "This is placeholder content so you can see how a dispatch looks. Delete this entry once you publish your first real digest.",
+    "date": "2026-07-26",
+    "filedAt": "Weekend Edition",
+    "title": "The Weekend That Hormuz Blinked",
+    "tags": ["Global", "Markets", "India", "Editorial"],
+    "summary": "Saturday opened with oil above $100, US strikes on Iran in their 13th night, and Kuwait intercepting Iranian drones and missiles. By Sunday evening, Washington called a halt to strikes. Brent futures fell 5%. Nasdaq futures surged 1.40%. Asian markets opened Monday in the green. Two days that rewrote the macro outlook.",
     "body": [
-      "Each dispatch has a headline, a one-line summary (the lede), and a full body that expands when the reader clicks \"Read full dispatch.\"",
-      "Add new editions by appending to this file, or use the add_digest.py helper script included in this project."
+      "The weekend's pivot came faster than anyone expected. Saturday opened with the conflict fully live: US CENTCOM had confirmed a thirteenth consecutive night of strikes on Iranian military targets. Brent had crossed $100 a barrel on Thursday and held there through Friday's close — the first time since 2022. Iran escalated further with a new wave of drone strikes targeting US military bases in Kuwait; Kuwait's armed forces intercepted one ballistic missile, five cruise missiles, and 33 drones. Iran's Foreign Minister warned that \"advocating mindless aggression would only force the US President to pay a higher price.\"",
+      "The pivot came Sunday. Washington announced it would halt strikes on Iran, triggering an immediate and binary market response: Brent crude futures dropped 5% as the geopolitical risk premium accumulated over 13 nights of strikes was unwound. Equity futures moved in the opposite direction — S&P 500 futures +0.60%, Nasdaq futures +1.40%. Asia-Pacific markets, the first to trade after the announcement, opened Monday in the green: KOSPI +1.18%, ASX 200 +0.83%, Nikkei +0.16%.",
+      "Beyond Iran, the weekend carried several secondary geopolitical threads. Trump launched a Section 301 investigation into EU fines on US tech companies, formally escalating the transatlantic trade and regulatory dispute. Syria's President al-Sharaa said a security deal with Israel \"could open the door to comprehensive peace.\" Zelenskyy described talks with Trump envoys Witkoff and Kushner as \"good and important\" — language notably warmer than earlier communications. And the September Xi-Trump summit was formally confirmed, with AI named as a centrepiece.",
+      "For India, the single most important development was the Brent crude drop. The week of July 21–25 cost Nifty 2.33% and Sensex 2.68%, with oil crossing $100 as the primary driver. A 5% drop in Brent futures reverses a meaningful portion of that fear: every $10/barrel drop reduces India's annualised import bill by approximately $15–17 billion. FIIs sold ₹7,182 Cr net in cash markets over the week (₹11,728 Cr July MTD) while DIIs absorbed it all, buying ₹8,637 Cr — the domestic SIP-backed bid functioning as designed.",
+      "Holdings most directly sensitive to the weekend's shift: Reliance (oil import cost relief), Asian Paints and Pidilite (petrochemical input-cost relief), and IndiGo and aviation names (fuel cost relief). On the watch list for headwinds: HDFCGOLD may soften slightly as the geopolitical premium unwinds. The Nifty 50 closed Friday at 23,767; the key test Monday was whether 24,000 was achievable on relief alone — and whether VIX, which had risen from 11.65 to 14.03 through the conflict arc, would drop back below 13.",
+      "The editorial take: the ceasefire didn't resolve the Iran question — it revealed that the conflict's tolerance threshold, for markets if not for governments, was somewhere between $95 and $101. Modern commodity markets can price in and price out a Hormuz crisis within a weekend. The investor who cannot distinguish a ceasefire from a resolution will be whipsawed by both legs of the trade. What to watch this week: Brent holding below $96 is the number that lets the RBI rate-cut narrative revive. Any return above $98 reopens the selloff case for Nifty."
     ]
   }
 ]
