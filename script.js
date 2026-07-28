@@ -47,6 +47,10 @@ function renderDispatch(d, i) {
     .join('');
   const bodyId = `body-${i}`;
 
+  const readMore = d.url
+    ? `<a class="dispatch-toggle" href="${escapeHTML(d.url)}">Read full dispatch →</a>`
+    : `<button class="dispatch-toggle" data-target="${bodyId}">Read full dispatch</button>`;
+
   return `
     <article class="dispatch">
       <div class="dispatch-meta">
@@ -57,8 +61,8 @@ function renderDispatch(d, i) {
       <h2>${escapeHTML(d.title)}</h2>
       ${tags ? `<div class="dispatch-tags">${tags}</div>` : ''}
       <p class="dispatch-lede">${escapeHTML(d.summary)}</p>
-      <div class="dispatch-body" id="${bodyId}">${bodyParas}</div>
-      <button class="dispatch-toggle" data-target="${bodyId}">Read full dispatch</button>
+      ${d.url ? '' : `<div class="dispatch-body" id="${bodyId}">${bodyParas}</div>`}
+      ${readMore}
     </article>
   `;
 }

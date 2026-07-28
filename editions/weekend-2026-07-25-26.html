@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Digest · Weekend Edition — 25–26 July 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f1e8; --paper-dark: #ede6d8; --ink: #1a1614; --ink-mid: #3d3430; --ink-light: #7a6f6a;
+      --red: #8b2114; --gold: #d4a437; --gold-pale: #f5e8c4; --teal: #1e5f5a; --green: #1c5d2b;
+      --amber: #b67309; --amber-pale: #fdf3dc; --rule: rgba(26,22,20,0.12);
+      --editorial: #2c1b5e; --global-pill: #1a3a5c; --india-pill: #5c2200;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.65; }
+
+    /* MASTHEAD */
+    .masthead { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 20px 48px 16px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .masthead-name { font-family: 'Fraunces', serif; font-size: 38px; font-weight: 700; letter-spacing: -0.5px; color: var(--red); }
+    .masthead-kicker { font-size: 11px; color: var(--ink-light); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+    .masthead-meta { font-size: 11.5px; color: var(--ink-light); text-align: right; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.8; }
+    .weekend-badge { display: inline-block; background: var(--gold); color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; margin-left: 8px; vertical-align: middle; }
+
+    /* DATA STRIP */
+    .data-strip { background: var(--ink); color: #e8e0d5; padding: 9px 48px; display: flex; gap: 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; overflow-x: auto; flex-wrap: wrap; }
+    .strip-item { padding-right: 28px; white-space: nowrap; padding-bottom: 2px; }
+    .strip-label { color: #8a8078; margin-right: 5px; }
+    .strip-val { color: #f0ebe3; font-weight: 600; }
+    .strip-chg-up { color: #6ecf7a; margin-left: 4px; }
+    .strip-chg-dn { color: #f06a6a; margin-left: 4px; }
+    .strip-chg-neu { color: #c8b86a; margin-left: 4px; }
+
+    /* LEAD */
+    .lead-section { padding: 22px 48px 20px; border-bottom: 1px solid var(--rule); }
+    .dateline { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-light); margin-bottom: 10px; }
+    .lead-text { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; line-height: 1.55; color: var(--ink-mid); max-width: 820px; border-left: 3px solid var(--red); padding-left: 16px; }
+    .lead-text strong { font-weight: 600; color: var(--ink); }
+
+    /* LAYOUT */
+    .main { padding: 0 48px; }
+    .section { padding: 28px 0 20px; border-bottom: 1px solid var(--rule); }
+    .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+    .section-number { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-light); letter-spacing: 0.06em; flex-shrink: 0; }
+    .section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; flex-shrink: 0; }
+    .section-label.markets  { background: var(--teal); color: #fff; }
+    .section-label.india    { background: var(--india-pill); color: #fff; }
+    .section-label.global   { background: var(--global-pill); color: #fff; }
+    .section-label.editorial{ background: var(--editorial); color: #fff; }
+    .section-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; color: var(--ink); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+
+    .prose p { margin-bottom: 12px; color: var(--ink-mid); }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { color: var(--ink); font-weight: 600; }
+    .prose a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
+    .prose p.dropcap:first-letter { font-family: 'Fraunces', serif; font-size: 46px; font-weight: 600; float: left; line-height: 0.85; padding-right: 8px; padding-top: 4px; color: var(--red); }
+
+    /* RESULTS GRID */
+    .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+    @media (max-width: 720px) { .results-grid { grid-template-columns: repeat(2, 1fr); } }
+    .result-card { background: var(--paper-dark); border-radius: 6px; padding: 12px 14px; }
+    .result-card .rc-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 4px; }
+    .result-card .rc-val { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 600; color: var(--ink); }
+    .result-card .rc-chg { font-size: 12px; margin-top: 2px; font-weight: 500; }
+    .rc-up { color: var(--green); }
+    .rc-dn { color: var(--red); }
+    .rc-neu { color: var(--amber); }
+
+    /* FLOWS */
+    .flows-box { display: flex; gap: 12px; margin: 16px 0; flex-wrap: wrap; }
+    .flow-card { flex: 1; min-width: 120px; background: var(--paper-dark); border-radius: 6px; padding: 12px 16px; border-top: 3px solid transparent; }
+    .flow-card.fii { border-color: var(--red); }
+    .flow-card.dii { border-color: var(--amber); }
+    .flow-card.vix { border-color: var(--gold); }
+    .flow-card.oil { border-color: var(--teal); }
+    .flow-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 4px; }
+    .flow-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 600; }
+    .flow-val.neg { color: var(--red); }
+    .flow-val.pos { color: var(--green); }
+    .flow-val.neu { color: var(--amber); }
+    .flow-sub { font-size: 11px; color: var(--ink-light); margin-top: 2px; }
+
+    /* PULL QUOTE */
+    .pull { border-left: 3px solid var(--gold); margin: 18px 0; padding: 12px 18px; background: var(--gold-pale); border-radius: 0 4px 4px 0; }
+    .pull p { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 300; font-style: italic; color: var(--ink); line-height: 1.5; margin: 0; }
+
+    /* TIMELINE */
+    .timeline { margin: 18px 0; }
+    .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--rule); align-items: flex-start; }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-day { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; min-width: 54px; padding-top: 2px; }
+    .tl-body { font-size: 13.5px; color: var(--ink-mid); line-height: 1.55; }
+    .tl-body strong { color: var(--ink); font-weight: 600; }
+
+    /* ALERT BOX */
+    .alert-box { background: #fff8e6; border: 1px solid rgba(212,164,55,0.35); border-left: 4px solid var(--gold); border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+    .alert-kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
+    .alert-box p { font-size: 13.5px; color: var(--ink-mid); line-height: 1.55; }
+    .alert-box p strong { color: var(--ink); }
+
+    /* EDITORIAL */
+    .editorial-box { background: #f0eaf8; border: 1px solid rgba(44,27,94,0.15); border-top: 4px solid var(--editorial); border-radius: 6px; padding: 24px 28px; }
+    .editorial-kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--editorial); margin-bottom: 6px; }
+    .editorial-title { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.25; margin-bottom: 10px; }
+    .editorial-byline { font-size: 11px; color: var(--ink-light); margin-bottom: 18px; border-bottom: 1px solid rgba(44,27,94,0.12); padding-bottom: 10px; }
+    .editorial-body p { margin-bottom: 13px; color: var(--ink-mid); line-height: 1.7; }
+    .editorial-body p:last-child { margin-bottom: 0; }
+    .editorial-body p.dropcap:first-letter { font-family: 'Fraunces', serif; font-size: 52px; font-weight: 600; float: left; line-height: 0.82; padding-right: 8px; padding-top: 4px; color: var(--editorial); }
+    .editorial-body strong { color: var(--ink); font-weight: 600; }
+    .editorial-pull { border-left: 3px solid var(--editorial); margin: 18px 0; padding: 12px 18px; background: rgba(44,27,94,0.06); border-radius: 0 4px 4px 0; }
+    .editorial-pull p { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 300; font-style: italic; color: var(--editorial); line-height: 1.5; margin: 0; }
+
+    /* NEWS ITEM */
+    .news-item { border-bottom: 1px solid var(--rule); padding: 14px 0; }
+    .news-item:last-child { border-bottom: none; }
+    .news-item .ni-label { font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 4px; }
+    .news-item p { font-size: 13.5px; color: var(--ink-mid); line-height: 1.55; }
+    .news-item strong { color: var(--ink); }
+
+    /* WHAT TO WATCH */
+    .watch-today { background: var(--ink); border-radius: 6px; padding: 18px 22px; margin: 24px 0 0; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .watch-label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+    .watch-text { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 300; color: #e8e0d5; }
+    .watch-text strong { font-weight: 600; color: #f5e8c4; }
+
+    .colophon { text-align: center; padding: 28px 48px; font-size: 11px; color: var(--ink-light); letter-spacing: 0.04em; line-height: 1.8; }
+    .colophon span { margin: 0 6px; }
+
+    @media (max-width: 720px) {
+      .masthead, .lead-section, .main { padding-left: 20px; padding-right: 20px; }
+      .data-strip { padding-left: 20px; }
+      .masthead-name { font-size: 28px; }
+      .colophon { padding: 20px; }
+      .editorial-box { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div>
+    <div class="masthead-name">Morning Digest <span class="weekend-badge">Weekend Edition</span></div>
+    <div class="masthead-kicker">Vikram Devare &middot; Sports for Life &middot; Bengaluru</div>
+  </div>
+  <div class="masthead-meta">
+    Saturday&ndash;Sunday, 25&ndash;26 July 2026<br>
+    Global Macro Focus &middot; Weekend Edition
+  </div>
+</div>
+
+<!-- DATA STRIP -->
+<div class="data-strip">
+  <div class="strip-item"><span class="strip-label">S&amp;P 500 (FRI)</span><span class="strip-val">7,406</span><span class="strip-chg-neu">&#8213; &minus;0.03%</span></div>
+  <div class="strip-item"><span class="strip-label">NASDAQ (FRI)</span><span class="strip-val">24,965</span><span class="strip-chg-dn">&#9660; &minus;0.69%</span></div>
+  <div class="strip-item"><span class="strip-label">DOW (FRI)</span><span class="strip-val">51,919</span><span class="strip-chg-up">&#9650; +0.40%</span></div>
+  <div class="strip-item"><span class="strip-label">BRENT (SAT)</span><span class="strip-val">~$101</span><span class="strip-chg-dn">&#9660; SUN FUT &minus;5%</span></div>
+  <div class="strip-item"><span class="strip-label">S&amp;P FUT (SUN)</span><span class="strip-val">+0.60%</span><span class="strip-chg-up">&#9650; Ceasefire bid</span></div>
+  <div class="strip-item"><span class="strip-label">NDX FUT (SUN)</span><span class="strip-val">+1.40%</span><span class="strip-chg-up">&#9650; Tech relief</span></div>
+  <div class="strip-item"><span class="strip-label">INDIA VIX (FRI)</span><span class="strip-val">14.03</span><span class="strip-chg-dn">&#9650; +4.12%</span></div>
+  <div class="strip-item"><span class="strip-label">NIFTY 50 (FRI)</span><span class="strip-val">23,767</span><span class="strip-chg-dn">&#9660; WK &minus;2.33%</span></div>
+</div>
+
+<!-- LEAD -->
+<div class="lead-section">
+  <div class="dateline">Bengaluru &middot; 25&ndash;26 July 2026 &middot; Weekend Global Macro Edition &middot; Markets Closed</div>
+  <div class="lead-text">
+    <strong>The weekend that Hormuz blinked.</strong> Saturday opened with oil above $100, US strikes on Iran entering their 13th night, Kuwait intercepting Iranian missiles and drones, and the Strait of Hormuz under a partial naval blockade. By Sunday evening, Washington announced a halt to strikes. Brent futures fell 5%. Nasdaq futures surged 1.40%. Asian markets opened Monday in the green. Two days that rewrote the macro outlook &mdash; this edition tracks the arc, the secondary threads, and what it all means going into the week.
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 01 — GLOBAL: Iran, Oil & the Weekend Pivot
+══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-number">01 /</span>
+    <span class="section-label global">Global</span>
+    <span class="section-title">The Weekend&rsquo;s Pivot &mdash; Iran, Oil, and the Ceasefire</span>
+  </div>
+
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="rc-label">Brent (Sat Peak)</div>
+      <div class="rc-val">~$101</div>
+      <div class="rc-chg rc-dn">&#9660; Above $100 on Hormuz risk</div>
+    </div>
+    <div class="result-card">
+      <div class="rc-label">Brent Futures (Sun)</div>
+      <div class="rc-val">&minus;5%</div>
+      <div class="rc-chg rc-up">&#9650; Ceasefire relief</div>
+    </div>
+    <div class="result-card">
+      <div class="rc-label">Nasdaq Futures (Sun)</div>
+      <div class="rc-val">+1.40%</div>
+      <div class="rc-chg rc-up">&#9650; Risk-on flip</div>
+    </div>
+    <div class="result-card">
+      <div class="rc-label">S&amp;P 500 Fut (Sun)</div>
+      <div class="rc-val">+0.60%</div>
+      <div class="rc-chg rc-up">&#9650; Broad bid</div>
+    </div>
+    <div class="result-card">
+      <div class="rc-label">ASX 200 (Mon Open)</div>
+      <div class="rc-val">+0.83%</div>
+      <div class="rc-chg rc-up">&#9650; First to react</div>
+    </div>
+    <div class="result-card">
+      <div class="rc-label">KOSPI (Mon Open)</div>
+      <div class="rc-val">+1.18%</div>
+      <div class="rc-chg rc-up">&#9650; Led Asia gains</div>
+    </div>
+    <div class="result-card">
+      <div class="rc-label">Nikkei 225 (Mon Open)</div>
+      <div class="rc-val">+0.16%</div>
+      <div class="rc-chg rc-up">&#9650; Cautious positive</div>
+    </div>
+    <div class="result-card">
+      <div class="rc-label">US Strikes on Iran</div>
+      <div class="rc-val">13 nights</div>
+      <div class="rc-chg rc-neu">&#8213; Then halted</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:20px;">
+    <div class="prose">
+      <p class="dropcap"><strong>Saturday opened with the conflict still fully live.</strong> US CENTCOM had confirmed a thirteenth consecutive night of strikes on Iranian military targets, and Friday&rsquo;s American posture remained ambiguous: Trump told reporters he had made &ldquo;no decision on major strikes against Iran&rdquo; but that Iran was &ldquo;growing more serious in talks.&rdquo; That carefully calibrated ambiguity was not calming markets. Brent had crossed $100 a barrel on Thursday and held there through Friday&rsquo;s close &mdash; the first time since 2022.</p>
+
+      <p>The conflict&rsquo;s escalation logic on Saturday was alarmingly clear. Iran&rsquo;s IRGC had warned earlier in the week that the southern route of the Strait of Hormuz was mined &mdash; a declaration, even if unverifiable, that shut the minds of shipping insurers and rerouted vessels regardless. CENTCOM&rsquo;s own naval blockade had redirected 12 commercial vessels and disabled one by Friday. The Strait of Hormuz carries approximately 20.9 million barrels of oil per day, roughly 20% of global petroleum liquids. Its partial disruption was not theoretical; it was already registering in tanker rerouting, freight rates, and futures premiums.</p>
+
+      <p>Iran escalated further on Saturday with a new wave of drone strikes targeting US military bases in Kuwait, described by Kuwait&rsquo;s armed forces as intercepting &ldquo;one ballistic missile, five cruise missiles, and 33 drones.&rdquo; Kuwait called it &ldquo;criminal aggression.&rdquo; Four personnel were injured. The geography is significant: Kuwait sits at the northern tip of the Gulf, directly adjacent to the main Hormuz traffic lanes. Iranian munitions reaching Kuwait bases was a meaningful escalation beyond the Hormuz-centric narrative.</p>
+
+      <p>Iran&rsquo;s Foreign Minister had warned earlier that &ldquo;advocating mindless aggression would only force the US President to pay a higher price.&rdquo; Tehran had also refused to improve a mediator-proposed 10-day pause in US strikes, with diplomats telling i24News that the channel was &ldquo;currently blocked.&rdquo; The weekend opened, in short, with no diplomatic off-ramp visible and a commodity market priced for prolonged disruption.</p>
+
+      <div class="pull">
+        <p>&ldquo;The Strait of Hormuz carries 20% of global oil. On Saturday, it was partially blockaded, possibly mined, and under active military tension. By Sunday evening, futures markets were pricing in relief.&rdquo;</p>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p><strong>The pivot came Sunday.</strong> Washington announced it would halt strikes on Iran &mdash; the precise timing and mechanism of the ceasefire announcement came Sunday evening US time, triggering an immediate and sharp market response. The reaction was binary and significant: Brent crude futures dropped 5% almost instantly as the geopolitical risk premium that had accumulated over 13 nights of strikes was partially unwound. Equity futures moved in the opposite direction with equal speed &mdash; S&amp;P 500 futures +0.60%, Nasdaq futures +1.40%, reflecting both the oil-cost relief for corporate margins and the broader risk-on sentiment shift.</p>
+
+      <p>Asia-Pacific markets, the first to trade after the Sunday announcement, opened Monday in green across the board. The divergence in intensity was instructive: South Korea&rsquo;s KOSPI led with +1.18% (Korean equities are especially sensitive to oil costs and Middle East risk given Korea&rsquo;s near-total dependence on imported energy), while Australia&rsquo;s ASX 200 gained a more measured 0.83% (Australia is an energy exporter, so the oil drop is slightly negative for resource stocks, tempering the ceasefire euphoria). Japan&rsquo;s Nikkei was the most cautious at +0.16%, reflecting ongoing Yen dynamics and domestic earnings season noise.</p>
+
+      <p><strong>Two questions determine whether this relief lasts.</strong> First, is the ceasefire durable? Trump had stressed Iran &ldquo;wants a deal but isn&rsquo;t ready yet&rdquo; &mdash; the pause is diplomatic cover for talks to resume, not a resolution. The mining of Hormuz&rsquo;s southern channel (if real) is not reversed by a ceasefire announcement. Second, does NVIDIA&rsquo;s deal activity in South Korea (announced alongside the ceasefire news and cited by Asia market reports as a supporting factor for the Monday open) signal a broader tech-demand recovery narrative that can hold the Nasdaq bid independently? The Friday close showed Nasdaq still under pressure from Alphabet and Tesla&rsquo;s earnings disappointments &mdash; the ceasefire rally buys relief, not escape, from those fundamentals.</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-day">SAT 25 Jul</div>
+          <div class="tl-body"><strong>Iran drones strike Kuwait US bases.</strong> Kuwait intercepts 1 ballistic missile, 5 cruise missiles, 33 drones. 4 injured. Brent holds above $100.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-day">SAT 25 Jul</div>
+          <div class="tl-body"><strong>Iran refuses ceasefire proposal.</strong> Diplomats tell i24News the 10-day Hormuz pause proposal was rejected; the channel is described as &ldquo;blocked.&rdquo;</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-day">SUN 26 Jul</div>
+          <div class="tl-body"><strong>Syria signals peace opening.</strong> President al-Sharaa says a security deal with Israel &ldquo;could open the door to comprehensive peace,&rdquo; though Golan Heights claim is non-negotiable.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-day">SUN 26 Jul</div>
+          <div class="tl-body"><strong>US halts Iran strikes.</strong> Washington announces cessation. Brent futures &minus;5%. Nasdaq futures +1.40%. Asia markets open green.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 02 — GLOBAL: Trade, Diplomacy & Tech Rivalry
+══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-number">02 /</span>
+    <span class="section-label global">Global</span>
+    <span class="section-title">Trade Wars, Diplomacy &amp; the AI Arms Race</span>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="news-item">
+        <div class="ni-label">US &middot; EU &middot; Trade War Escalation</div>
+        <p><strong>Trump launched a Section 301 investigation into EU fines on US companies</strong> &mdash; a formal escalation of the transatlantic trade and regulatory dispute. Section 301 of the US Trade Act is the mechanism that preceded Trump&rsquo;s China tariffs in 2018; invoking it against Europe signals the administration is treating EU digital and competition regulations (particularly large fines levied against US tech companies) as trade-distorting practices. Separately, Trump announced the &ldquo;full reversal of existing penalties&rdquo; while simultaneously signalling &ldquo;a substantial tariff at the earliest possible moment&rdquo; &mdash; a sequenced policy shift that kept markets uncertain on net direction. The combination matters for global tech companies with significant European operations; regulatory risk in the EU has now become entangled with a formal US trade remedy process.</p>
+      </div>
+
+      <div class="news-item">
+        <div class="ni-label">US &middot; Iran &middot; Diplomacy</div>
+        <p><strong>The diplomatic track on Iran was blocked heading into the weekend, then suddenly viable.</strong> Mediators had proposed a 10-day pause in US strikes to allow a temporary agreement to be negotiated; Iran refused to &ldquo;improve&rdquo; the proposal, with the channel described as blocked by Saturday. Trump&rsquo;s public stance &mdash; &ldquo;Iran is being hit hard and wants a deal but is not yet ready&rdquo; &mdash; was calibrated to maintain military pressure while preserving a diplomatic opening. The Sunday ceasefire announcement was therefore faster than the Saturday posture had suggested. The gap between publicly stated positions and the actual negotiating state is a reminder that the conflict has never been simply military.</p>
+      </div>
+
+      <div class="news-item">
+        <div class="ni-label">Middle East &middot; Syria Signals</div>
+        <p><strong>Syria&rsquo;s President Ahmed al-Sharaa added a new diplomatic signal to the weekend&rsquo;s geopolitical picture.</strong> In an Al Jazeera interview, he stated that a successful security deal with Israel &ldquo;could open the door to comprehensive peace,&rdquo; though Damascus would not relinquish its claim to the Golan Heights. Al-Sharaa also announced precautionary measures against armed groups along Syria&rsquo;s Iraq border. Read alongside the Iran ceasefire, the Syria signals suggest a tentative Middle Eastern diplomatic thaw across multiple bilateral tracks simultaneously &mdash; whether that reflects coordinated pressure from regional mediators or parallel individual calculations is not yet clear.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="news-item">
+        <div class="ni-label">US &middot; China &middot; AI &amp; Diplomacy</div>
+        <p><strong>Trump announced Xi Jinping is scheduled to visit Washington on September 24</strong>, with artificial intelligence identified as a key discussion topic. The announcement came alongside Trump&rsquo;s claim that the US &ldquo;is leading China and the rest of the world in AI&rdquo; &mdash; a framing that sets the competitive context for what will be a high-stakes bilateral meeting. The US Commerce Department reinforced the narrative with a preliminary assessment that China&rsquo;s Moonshot Kimi K3 model &ldquo;performed significantly below leading US frontier AI models&rdquo; in cyber-focused evaluations. The September meeting matters for markets: the last Xi-Trump summit produced a trade-war pause that re-rated emerging market equities including India. A second diplomatic stabilisation would be significant for FII flows into EM, though the baseline is a much more contested technology environment than 2018-19.</p>
+      </div>
+
+      <div class="news-item">
+        <div class="ni-label">Ukraine &middot; Peace Signals</div>
+        <p><strong>Zelenskyy described talks with Trump envoys Steve Witkoff and Jared Kushner as &ldquo;good and important&rdquo;</strong>, noting they were valuable for &ldquo;reinvigorating diplomacy and bringing peace closer.&rdquo; He added that Ukraine &ldquo;has long been ready for peace with dignity.&rdquo; The language is notably warmer than earlier Zelenskyy-Trump communications and follows the same weekend period as the Iran ceasefire &mdash; suggesting the Trump administration is running parallel diplomatic de-escalation exercises on multiple fronts simultaneously. The macro read-through for markets: a Ukraine settlement scenario, even a partial one, would reduce European energy risk, potentially allow ECB to ease more aggressively, and remove a persistent geopolitical premium from European equities.</p>
+      </div>
+
+      <div class="news-item">
+        <div class="ni-label">Shipping &middot; IMO Warning</div>
+        <p><strong>The IMO chief condemned attacks on international shipping in the Red Sea and flagged growing pollution risks in both the Red Sea and the Strait of Hormuz.</strong> The shipping disruption is no longer just a cost story &mdash; it is now an environmental one. Vessels struck near Oman, tankers rerouted or disabled in the blockade, and the potential for oil spills in one of the world&rsquo;s most ecologically sensitive marine corridors adds a regulatory dimension to what was already an insurance and logistics crisis. For India&rsquo;s Reliance Industries, which imports significant volumes through the Gulf, shipping route normalisation is a direct input-cost variable.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 03 — INDIA: How the Weekend Lands on Monday
+══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-number">03 /</span>
+    <span class="section-label india">India</span>
+    <span class="section-title">How the Weekend Lands on Monday</span>
+  </div>
+
+  <div class="flows-box">
+    <div class="flow-card fii">
+      <div class="flow-label">FII &mdash; Last Week</div>
+      <div class="flow-val neg">&minus;&#8377;7,182 Cr</div>
+      <div class="flow-sub">Jul MTD: &minus;&#8377;11,728 Cr</div>
+    </div>
+    <div class="flow-card dii">
+      <div class="flow-label">DII &mdash; Last Week</div>
+      <div class="flow-val pos">+&#8377;8,637 Cr</div>
+      <div class="flow-sub">Jul MTD: +&#8377;29,711 Cr</div>
+    </div>
+    <div class="flow-card vix">
+      <div class="flow-label">India VIX (Fri)</div>
+      <div class="flow-val neu">14.03</div>
+      <div class="flow-sub">+4.12% &mdash; expect drop Mon</div>
+    </div>
+    <div class="flow-card oil">
+      <div class="flow-label">Brent Direction</div>
+      <div class="flow-val pos">&minus;5%</div>
+      <div class="flow-sub">Sun futures on ceasefire</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="prose">
+      <p><strong>The single most important weekend development for India&rsquo;s Monday open is the Brent crude drop.</strong> The week of July 21&ndash;25 cost Nifty 2.33% and Sensex 2.68%, with the primary driver being oil crossing $100 and the attendant fear of imported inflation, current account deterioration, and RBI rate-cut delays. A 5% drop in Brent futures &mdash; if it holds through Monday&rsquo;s Asia session and into Europe&rsquo;s morning &mdash; reverses a meaningful portion of that fear. Every $10 per barrel drop in sustained Brent reduces India&rsquo;s annualised import bill by approximately $15&ndash;17 billion. The ceasefire brings Brent back into the $94&ndash;96 range in futures pricing, which while still elevated relative to April levels, is a different inflation calculus than $100+.</p>
+
+      <p><strong>India VIX had risen from 11.65 (July 7) to 14.03 (July 24)</strong> in a nearly unbroken arc through the conflict escalation. The VIX spike on July 8 (to 14.68, the highest point) corresponded to the single sharpest daily oil move. With the ceasefire, expect VIX to open lower Monday &mdash; how much depends on whether the geopolitical risk premium unwinds fully or investors treat the pause as fragile. A VIX reading below 13 would signal the market is treating the ceasefire as credible; holding above 13.5 would indicate residual scepticism.</p>
+    </div>
+
+    <div class="prose">
+      <p><strong>FII behaviour is the second variable.</strong> FIIs sold &#8377;7,182 Cr net in cash markets over the past week and &#8377;11,728 Cr in July so far &mdash; the oil shock was a clear trigger for foreign institutional selling, overlapping with a broader EM risk-off posture. DIIs absorbed every rupee of this, buying &#8377;8,637 Cr in the same week: the domestic SIP-backed bid remains structural and is functioning as designed. The ceasefire, if it holds, removes the specific geopolitical shock that drove this FII selling round. Combined with Nasdaq futures +1.40% (tech stocks recovering), expect FII flows to at least stabilise in the early sessions of the coming week. A sustained reversal to net buying would require the Iran diplomatic track to show genuine progress &mdash; not just a pause in strikes.</p>
+
+      <p><strong>What to watch Monday morning:</strong> Nifty futures reaction in the first 15 minutes; Reliance (direct oil importer), OMCs, aviation names (IndiGo, Air India), and paint companies (Asian Paints, Indigo Paints &mdash; oil-input exposed) should open with relief bids. Rate-sensitive financials (HDFC Bank, Axis Bank) may see a quieter version of the same, as the RBI rate-cut calculus improves marginally. The Nifty 50 Fri close was 23,767; Monday should test whether 24,000 is achievable again on this relief alone.</p>
+    </div>
+  </div>
+
+  <div class="alert-box">
+    <div class="alert-kicker">Watch List &middot; Portfolio Impact</div>
+    <p>Holdings most directly sensitive to this weekend&rsquo;s shift: <strong>RELIANCE</strong> (oil import cost relief, direct), <strong>HDFCGOLD</strong> (gold may soften as geopolitical premium unwinds &mdash; watch for a small headwind), <strong>ASIANPAINT and PIDILITIND</strong> (input-cost relief on petrochemicals), and <strong>ARE&amp;M and APOLLOTYRE</strong> (rubber/energy input relief). On the other side, the ceasefire does not resolve the FII-selling trend, Nifty&rsquo;s technical damage, or the India VIX trajectory. A one-session relief rally is not a regime change.</p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 04 — EDITORIAL
+══════════════════════════════════════════════════════════ -->
+<div class="section" style="border-bottom:none;">
+  <div class="section-header">
+    <span class="section-number">04 /</span>
+    <span class="section-label editorial">Editorial</span>
+    <span class="section-title">Weekend Editorial</span>
+  </div>
+
+  <div class="editorial-box">
+    <div class="editorial-kicker">Weekend Editorial &middot; Global Macro</div>
+    <div class="editorial-title">Ninety-Six Hours at the Strait: What This Weekend Taught Us About the New Oil Market</div>
+    <div class="editorial-byline">Morning Digest &middot; 27 July 2026</div>
+
+    <div class="editorial-body">
+      <p class="dropcap">There is a version of the last four days that reads as a geopolitical thriller: strikes, drone attacks, a naval blockade, a mined strait, and then, improbably, a ceasefire. But that reading obscures the more consequential story, which is about the architecture of the modern oil market and what we have learned about how quickly it can reprice risk in both directions.</p>
+
+      <p><strong>The $100 threshold is not purely an economic number.</strong> It is a psychological one. When Brent crossed $100 a barrel on Thursday, it did not just trigger margin calculations at oil refineries and airline desks &mdash; it triggered a qualitative shift in how policymakers, central bankers, and fund managers framed their decisions. India&rsquo;s RBI had been on a cutting cycle; at $100, a third cut in August became presumptively off the table. Europe&rsquo;s energy managers began dusting off plans for the Russian alternative they&rsquo;d always said they wouldn&rsquo;t revisit. The US administration, which had framed the Iran strikes partly around domestic energy sufficiency (&ldquo;the US doesn&rsquo;t need the Strait of Hormuz&rdquo;, Trump had said), found that the rest of the world very much did. The $100 number forced a recalibration of stated positions that the $94 number had not.</p>
+
+      <div class="editorial-pull">
+        <p>&ldquo;The ceasefire didn&rsquo;t resolve the Iran question. It revealed that the conflict&rsquo;s tolerance threshold, for markets if not for governments, was somewhere between $95 and $101.&rdquo;</p>
+      </div>
+
+      <p><strong>The ceasefire&rsquo;s speed is the market-structure story.</strong> From Iranian drone strikes on Kuwait on Saturday to a US halt-in-strikes announcement on Sunday is less than 48 hours. Brent fell 5% in the futures session. Nasdaq futures rose 1.40%. Asian equities opened Monday in positive territory. This is not the oil market of 1973 or even 1990 &mdash; when supply disruptions took months to register in consumer prices and years to resolve in geopolitical terms. Modern commodity markets, with their liquid derivatives, satellite-tracked tanker data, and 24-hour futures trading, can price in and price out a Hormuz crisis within a weekend. That is a feature, but it is also a warning: markets will oscillate violently between risk scenarios as diplomatic signals shift, and the investor who cannot distinguish a ceasefire from a resolution will be whipsawed by both legs of the trade.</p>
+
+      <p><strong>The Iran episode sits within three concurrent geopolitical arcs</strong>, all of which moved this weekend. Ukraine saw Zelenskyy publicly describe Trump&rsquo;s envoys as productive &mdash; language that three months ago would have been unthinkable. Syria&rsquo;s new president spoke of a possible peace deal with Israel. The September Xi-Trump summit was formally confirmed, with AI as the centrepiece. Taken together, these signals suggest an administration trying to close multiple geopolitical files simultaneously &mdash; the &ldquo;deal&rdquo; framework applied not to any one crisis but to the entire map. Whether that ambition exceeds execution capacity is a legitimate question. But the macro implication, if even partial, is significant: lower energy risk premium, reduced uncertainty discount on EM equities, and a US-China bilateral that may allow global supply chains to settle into a new equilibrium rather than continuing to fracture.</p>
+
+      <p><strong>For India specifically, the weekend&rsquo;s macro lesson is about the cost of dependency and the value of optionality.</strong> India imports roughly 85% of its crude oil; the Iran crisis cost Indian households nothing visible in 96 hours, but it was already registering in futures markets that set tomorrow&rsquo;s prices. India&rsquo;s quiet purchase of Iranian LPG &mdash; the first since 2019, enabled by a brief sanctions window &mdash; is the practical answer its energy ministry gives to this vulnerability: buy from whoever is cheapest and politically feasible, build storage, and never let ideology foreclose supply options. That pragmatism is sound but insufficient. India&rsquo;s strategic depth in an oil crisis is still limited: the Strategic Petroleum Reserve holds about 12-15 days of consumption, the pipeline to domestic renewable energy is real but years from displacing imported crude at scale. The weekend of July 25-26 was a reminder that India&rsquo;s strongest macroeconomic vulnerability remains priced in the Gulf.</p>
+
+      <p><strong>One final observation.</strong> The FII selling that drove Nifty&rsquo;s 2.33% weekly loss was not primarily about India. It was about oil, Iran, and a global risk-off trade. The fact that DIIs bought every rupee of that selling &mdash; &#8377;8,637 Cr in a single week &mdash; reflects a structural change in India&rsquo;s market that was not present in previous oil shocks of this magnitude. Domestic institutions, funded by monthly SIP flows from tens of millions of middle-class investors, now provide a shock-absorber that keeps India&rsquo;s markets from the disorderly selloffs that characterised 2008 or even 2015. That is genuinely new. It does not eliminate external vulnerability, but it changes the character of how external shocks transmit into domestic prices. In a weekend that tested the architecture of the oil market and found it faster and more elastic than ever, India&rsquo;s domestic market architecture passed its own test quietly.</p>
+    </div>
+  </div>
+
+  <div class="watch-today">
+    <span class="watch-label">Watch This Week</span>
+    <span class="watch-text">The ceasefire&rsquo;s durability &mdash; specifically whether Iran&rsquo;s diplomatic track produces any formal agreement within days. <strong>Brent holding below $96</strong> is the number that lets the RBI rate-cut narrative revive. Any return above $98 reopens the selloff case for Nifty.</span>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div class="colophon">
+  Morning Digest &middot; Weekend Edition &middot; 25&ndash;26 July 2026
+  <span>&middot;</span> Vikram Devare &middot; Sports for Life &middot; Bengaluru
+  <br>
+  Market data as of Friday 24 Jul 2026 close. Futures and Asia open data as of Sunday 26 Jul 2026 evening IST.
+  Prepared for personal use. Not investment advice.
+  <br>
+  <em>Disclaimer: This digest is for informational purposes only and does not constitute investment advice. All investment decisions should be made after independent research and, where appropriate, consultation with a SEBI-registered investment adviser. Past performance is not indicative of future results.</em>
+</div>
+
+</body>
+</html>
